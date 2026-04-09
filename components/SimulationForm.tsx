@@ -20,14 +20,13 @@ interface SimulationFormProps {
 const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = false, selectedLocation }) => {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
-  const [showLoginModal, setShowLoginModal] = useState(false);
 
   const [formData, setFormData] = useState<EarthquakeParams>({
     magnitude: 7.0,
     depth: 10,
     latitude: -6.102,
     longitude: 105.423,
-    mode: isAuthenticated ? 'AI' : 'HEURISTIC' // Default: AI untuk login, Umum untuk publik
+    mode: 'AI' // Default: AI untuk publik
   });
 
   const [errors, setErrors] = useState<Partial<Record<keyof EarthquakeParams, string>>>({});
@@ -84,22 +83,11 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
   };
 
   const handleModeAIClick = () => {
-    if (!isAuthenticated) {
-      // User belum login → tampilkan modal
-      setShowLoginModal(true);
-    } else {
-      setFormData(prev => ({ ...prev, mode: 'AI' }));
-    }
+    setFormData(prev => ({ ...prev, mode: 'AI' }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // Guard: cegah user publik submit dengan mode AI
-    if (formData.mode === 'AI' && !isAuthenticated) {
-      setShowLoginModal(true);
-      return;
-    }
 
     if (validateForm()) {
       onSubmit(formData);
@@ -176,49 +164,20 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
         <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
           <label className="text-sm font-bold text-slate-700 mb-3 block">Pilih Mode Simulasi</label>
 
-          {/* Badge akses user */}
-          {!isAuthenticated && (
-            <div className="mb-3 flex items-center gap-2 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
-              <Lock className="w-4 h-4 text-amber-500 shrink-0" />
-              <p className="text-xs text-amber-700">
-                Anda masuk sebagai <strong>Tamu</strong>. Mode AI memerlukan login.
-              </p>
-            </div>
-          )}
-          {isAuthenticated && (
-            <div className="mb-3 flex items-center gap-2 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-              <Activity className="w-4 h-4 text-green-500 shrink-0" />
-              <p className="text-xs text-green-700">
-                Anda sudah login. Semua mode simulasi tersedia.
-              </p>
-            </div>
-          )}
-
           <div className="grid grid-cols-2 gap-3">
-            {/* Tombol Mode AI — terkunci untuk user publik */}
+            {/* Tombol Mode AI */}
             <button
               type="button"
               onClick={handleModeAIClick}
-              className={`relative flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all ${!isAuthenticated
-                ? 'border-slate-200 bg-slate-100 text-slate-400 cursor-pointer hover:border-amber-300 hover:bg-amber-50'
-                : formData.mode === 'AI'
+              className={`relative flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all ${
+                 formData.mode === 'AI'
                   ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm'
                   : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
                 }`}
             >
-              {/* Badge kunci untuk user publik */}
-              {!isAuthenticated && (
-                <span className="absolute top-1.5 right-1.5 bg-amber-400 rounded-full p-0.5">
-                  <Lock className="w-2.5 h-2.5 text-white" />
-                </span>
-              )}
               <Layers className="w-6 h-6 mb-2" />
               <span className="font-bold text-sm">Mode AI</span>
-              {!isAuthenticated ? (
-                <span className="text-xs opacity-75 text-amber-600">Login Diperlukan</span>
-              ) : (
-                <span className="text-xs opacity-75">Presisi (Selat Sunda)</span>
-              )}
+              <span className="text-xs opacity-75">Presisi (Selat Sunda)</span>
             </button>
 
             <button
@@ -239,9 +198,7 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
             <AlertCircle className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
             {formData.mode === 'AI'
               ? 'Mode AI menggunakan model Deep Learning. Hanya akurat untuk koordinat di dalam area training (Selat Sunda).'
-              : !isAuthenticated
-                ? 'Mode Umum tersedia untuk semua pengguna. Login untuk mengakses Mode AI yang lebih presisi.'
-                : 'Mode Umum menggunakan rumus estimasi standar. Bisa digunakan untuk simulasi di lokasi manapun namun kurang akurat.'}
+              : 'Mode Umum menggunakan rumus estimasi standar. Bisa digunakan untuk simulasi di lokasi manapun namun kurang akurat.'}
           </div>
         </div>
 
@@ -430,79 +387,6 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
           Hasil simulasi bersifat estimasi dan untuk keperluan penelitian.
         </p>
       </div>
-
-      {/* ===== MODAL: Login Diperlukan untuk Mode AI ===== */}
-      {showLoginModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-            onClick={() => setShowLoginModal(false)}
-          />
-
-          {/* Modal Card */}
-          <div className="relative bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full animate-fade-in">
-            {/* Tombol Tutup */}
-            <button
-              onClick={() => setShowLoginModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
-            >
-              <X className="w-5 h-5" />
-            </button>
-
-            {/* Icon */}
-            <div className="flex items-center justify-center w-16 h-16 rounded-full bg-amber-100 mx-auto mb-5">
-              <Lock className="w-8 h-8 text-amber-500" />
-            </div>
-
-            {/* Judul */}
-            <h3 className="text-xl font-bold text-gray-800 text-center mb-2">
-              Fitur Khusus Member
-            </h3>
-
-            {/* Deskripsi */}
-            <p className="text-sm text-gray-600 text-center mb-3">
-              <strong className="text-blue-700">Mode AI (SSL-ViT-CNN)</strong> menggunakan model
-              Deep Learning terlatih yang presisi dan hanya tersedia untuk pengguna yang telah login.
-            </p>
-
-            {/* Perbandingan Akses */}
-            <div className="bg-slate-50 rounded-xl p-4 mb-6 text-xs space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="w-20 font-semibold text-slate-500">Tamu</span>
-                <span className="flex-1 text-slate-600">Mode Umum (Heuristik, estimasi)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-20 font-semibold text-blue-600">Member</span>
-                <span className="flex-1 text-blue-700">Mode AI + Mode Umum (tanpa batas)</span>
-              </div>
-            </div>
-
-            {/* Tombol Aksi */}
-            <div className="flex flex-col gap-3">
-              <button
-                onClick={() => navigate('/login')}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold rounded-xl hover:from-blue-700 hover:to-blue-800 transition shadow-md hover:shadow-lg"
-              >
-                <LogIn className="w-4 h-4" />
-                Login Sekarang
-              </button>
-              <button
-                onClick={() => navigate('/register')}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white font-bold rounded-xl hover:from-green-600 hover:to-green-700 transition shadow-md hover:shadow-lg"
-              >
-                Daftar Akun Baru
-              </button>
-              <button
-                onClick={() => setShowLoginModal(false)}
-                className="w-full py-3 text-gray-600 font-medium rounded-xl border border-gray-200 hover:bg-gray-50 transition text-sm"
-              >
-                Lanjut sebagai Tamu (Mode Umum)
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

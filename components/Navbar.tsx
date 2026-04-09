@@ -98,9 +98,9 @@ const Navbar: React.FC = () => {
             )}
 
             {/* Auth Buttons */}
-            {isAuthenticated ? (
+            {isAuthenticated && (
               <div className="flex items-center gap-4 pl-4 border-l border-slate-200">
-                <span className="text-sm text-slate-600 hidden lg:block">Halo, {user?.full_name || user?.username}</span>
+                <span className="text-sm text-slate-600 hidden lg:block">Halo, Admin ({user?.full_name || user?.username})</span>
                 <button
                   onClick={logout}
                   className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 bg-red-50 rounded-full hover:bg-red-100 transition-colors"
@@ -108,23 +108,6 @@ const Navbar: React.FC = () => {
                   <LogOut className="w-4 h-4" />
                   <span className="hidden lg:inline">Keluar</span>
                 </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-3 pl-4 border-l border-slate-200">
-                <Link
-                  to="/login"
-                  className="flex items-center gap-1.5 px-4 py-2 text-sm font-medium text-slate-600 hover:text-blue-600 transition-colors"
-                >
-                  <LogIn className="w-4 h-4" />
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-full hover:from-blue-700 hover:to-blue-800 transition-all shadow-sm"
-                >
-                  <UserPlus className="w-4 h-4" />
-                  Daftar
-                </Link>
               </div>
             )}
           </div>
@@ -187,10 +170,10 @@ const Navbar: React.FC = () => {
               </>
             )}
 
-            <div className="pt-4 mt-4 border-t border-slate-100">
-              {isAuthenticated ? (
+            {isAuthenticated && (
+              <div className="pt-4 mt-4 border-t border-slate-100">
                 <div className="space-y-3">
-                  <div className="px-4 text-sm text-slate-500">Masuk sebagai {user?.full_name || user?.username}</div>
+                  <div className="px-4 text-sm text-slate-500">Masuk sebagai Admin ({user?.full_name || user?.username})</div>
                   <button
                     onClick={() => {
                       logout();
@@ -202,27 +185,8 @@ const Navbar: React.FC = () => {
                     Keluar
                   </button>
                 </div>
-              ) : (
-                <div className="space-y-2">
-                  <Link
-                    to="/login"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-base font-medium text-blue-600 bg-blue-50 rounded-xl hover:bg-blue-100 transition-colors"
-                  >
-                    <LogIn className="w-5 h-5" />
-                    Login
-                  </Link>
-                  <Link
-                    to="/register"
-                    onClick={() => setIsOpen(false)}
-                    className="flex items-center justify-center gap-2 px-4 py-3 text-base font-semibold text-white bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all"
-                  >
-                    <UserPlus className="w-5 h-5" />
-                    Daftar Akun
-                  </Link>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       )}
