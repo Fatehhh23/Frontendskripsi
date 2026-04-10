@@ -181,7 +181,7 @@ class TsunamiAPIService {
    */
   async getSimulationHistory(limit: number = 10): Promise<any> {
     try {
-      const response = await this.api.get('/simulation/history', {
+      const response = await this.api.get('/v1/history/simulation/history', {
         params: { limit },
       });
       return response.data;
@@ -199,7 +199,7 @@ class TsunamiAPIService {
   async getSimulationById(id: string): Promise<TsunamiPredictionResponse> {
     try {
       const response: AxiosResponse<TsunamiPredictionResponse> = await this.api.get(
-        `/simulation/${id}`
+        `/v1/simulation/simulation/${id}`
       );
       return response.data;
     } catch (error: any) {
