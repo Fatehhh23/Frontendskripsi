@@ -2,13 +2,13 @@
 
 ## Deskripsi Proyek
 
-WebGIS Simulasi Prediksi Tsunami Selat Sunda dengan Integrasi Model Self-Supervised Learning, Vision Transformer (ViT), dan Convolutional Neural Network (CNN) untuk prediksi real-time.
+WebGIS Simulasi Prediksi Tsunami Selat Sunda dengan Integrasi Model **Physics-Informed Multi-Modal Vision Transformer (PI-MMViT)** dan **Physics-Informed ResNet-50 (PI-ResNet50)** untuk prediksi real-time.
 
 Proyek ini adalah sistem peringatan dini tsunami berbasis web yang mengintegrasikan:
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS
 - **Mapping**: ArcGIS Maps SDK for JavaScript (3D SceneView)
 - **Visualization**: Recharts untuk grafik temporal
-- **Backend Integration**: FastAPI dengan model AI (SSL-ViT-CNN)
+- **Backend Integration**: FastAPI dengan model AI (PyTorch)
 
 ## Fitur Utama
 
@@ -20,8 +20,10 @@ Proyek ini adalah sistem peringatan dini tsunami berbasis web yang mengintegrasi
 
 ### 2. Simulasi Manual
 - Input parameter gempa (magnitudo, kedalaman, koordinat)
+- Dua mode: **AI** (Selat Sunda, Deep Learning) dan **Heuristic** (Umum, rumus empiris)
 - Validasi input client-side
-- Preset lokasi untuk quick access
+- Preset lokasi Selat Sunda untuk quick access
+- Klik peta untuk memilih koordinat
 - Visualisasi hasil prediksi real-time
 
 ### 3. Visualisasi 3D
@@ -51,34 +53,46 @@ Proyek ini adalah sistem peringatan dini tsunami berbasis web yang mengintegrasi
 
 ### Backend (Terpisah)
 - FastAPI - REST API
-- PyTorch - Deep Learning framework
+- PyTorch - Deep Learning framework (PI-ResNet50 & PI-MMViT)
 - GeoPandas - Geospatial data processing
 - PostgreSQL + PostGIS - Spatial database
 
 ## Struktur Folder
 
 ```
-Web Avatar/
+FrontendSkripsi/
 ├── components/          # Komponen React reusable
-│   ├── MapComponent.tsx       # ArcGIS 3D map
+│   ├── SimulationMap.tsx      # ArcGIS 3D map (simulasi)
+│   ├── RealtimeMap.tsx        # ArcGIS 3D map (real-time)
 │   ├── SimulationForm.tsx     # Form input parameter
 │   ├── PredictionPanel.tsx    # Panel hasil prediksi
 │   ├── ChartComponent.tsx     # Grafik temporal
 │   ├── Navbar.tsx             # Navigation bar
-│   └── Footer.tsx             # Footer
+│   ├── Footer.tsx             # Footer
+│   └── AdminRoute.tsx         # Route guard admin
 ├── pages/               # Halaman aplikasi
-│   ├── Dashboard.tsx          # Halaman utama
-│   ├── SimulationPage.tsx     # Halaman simulasi lengkap
 │   ├── Home.tsx               # Landing page
-│   └── About.tsx              # Tentang proyek
+│   ├── Dashboard.tsx          # Dashboard monitoring
+│   ├── SimulationPage.tsx     # Halaman simulasi lengkap
+│   ├── About.tsx              # Tentang proyek
+│   ├── Contact.tsx            # Halaman kontak
+│   ├── Login.tsx              # Halaman login
+│   ├── Register.tsx           # Halaman register
+│   ├── AdminDashboard.tsx     # Admin panel
+│   ├── AdminMessages.tsx      # Admin pesan kontak
+│   └── UserManagement.tsx     # Admin manajemen user
 ├── services/            # API services
-│   └── api.ts                 # Axios service layer
+│   ├── api.ts                 # Axios service layer (simulasi, realtime)
+│   ├── authService.ts         # Login/register/social login
+│   └── adminService.ts        # Admin API
 ├── context/             # React Context
+│   └── AuthContext.tsx         # Autentikasi state
 ├── styles/              # CSS files
 │   └── animations.css         # Custom animations
 ├── public/              # Static assets
-├── App.tsx              # Root component
+├── App.tsx              # Root component + routing
 ├── index.tsx            # Entry point
+├── .env                 # Environment variables
 ├── vite.config.ts       # Vite configuration
 ├── tailwind.config.js   # Tailwind configuration
 ├── tsconfig.json        # TypeScript configuration
@@ -124,13 +138,7 @@ Edit `.env` dan sesuaikan:
 
 ```env
 # Backend API URL (sesuaikan dengan backend kamu)
-REACT_APP_API_URL=http://localhost:8000/api
-
-# Gemini API Key (opsional)
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# ArcGIS API Key (opsional)
-ARCGIS_API_KEY=your_arcgis_api_key_here
+VITE_API_URL=http://localhost:8000/api
 ```
 
 ### 4. Import Custom CSS
@@ -210,14 +218,16 @@ Untuk menghubungkan dengan backend FastAPI:
 
 2. Update file `.env`:
    ```env
-   REACT_APP_API_URL=http://localhost:8000/api
+   VITE_API_URL=http://localhost:8000/api
    ```
 
 3. Endpoint yang dibutuhkan:
-   - `POST /api/simulation/run` - Jalankan simulasi
-   - `GET /api/earthquakes/realtime` - Data gempa real-time
-   - `GET /api/simulation/history` - Riwayat simulasi
+   - `POST /api/v1/simulation/simulation/run` - Jalankan simulasi
+   - `GET /api/v1/earthquakes/realtime` - Data gempa real-time
+   - `GET /api/v1/history/simulation/history` - Riwayat simulasi
    - `GET /api/health` - Health check
+   - `POST /api/v1/auth/login` - Login
+   - `POST /api/v1/auth/register` - Register
 
 ## Demo Mode (Tanpa Backend)
 
@@ -298,13 +308,15 @@ app.add_middleware(
 
 | Komponen Proposal | Status | File |
 |------------------|--------|------|
-| Visualisasi Geospasial 3D | ✅ | `MapComponent.tsx` |
+| Visualisasi Geospasial 3D | ✅ | `SimulationMap.tsx`, `RealtimeMap.tsx` |
 | Form Input Parameter | ✅ | `SimulationForm.tsx` |
 | Panel Informasi Dinamis | ✅ | `PredictionPanel.tsx` |
 | Grafik Temporal | ✅ | `ChartComponent.tsx` |
 | Integrasi API Backend | ✅ | `services/api.ts` |
 | Real-Time Monitoring | ✅ | `Dashboard.tsx` |
-| Simulasi Manual | ✅ | `Dashboard.tsx` |
+| Simulasi Manual (AI + Heuristic) | ✅ | `SimulationPage.tsx` |
+| Autentikasi (JWT) | ✅ | `AuthContext.tsx`, `Login.tsx`, `Register.tsx` |
+| Admin Dashboard | ✅ | `AdminDashboard.tsx`, `UserManagement.tsx` |
 
 ## Kontribusi
 
@@ -320,7 +332,7 @@ Proyek ini adalah bagian dari Tugas Akhir/Skripsi dan tidak untuk dipublikasikan
 Jurusan Teknik Elektro  
 Fakultas Teknik  
 Universitas Lampung  
-2025
+2026
 
 ---
 
