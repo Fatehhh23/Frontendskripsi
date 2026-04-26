@@ -10,7 +10,7 @@ const About: React.FC = () => {
         <div className="max-w-3xl mx-auto text-center mb-20">
           <h1 className="text-4xl font-bold text-slate-900 tracking-tight mb-6">Tentang AVATAR</h1>
           <p className="text-lg text-slate-600 leading-relaxed">
-            AVATAR (Analisis Visual Akurat Tsunami & Analisis Risiko) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, model prediksi tsunami berbasis CNN, serta data real-time dari API eksternal untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
+            AVATAR (Analisis Visual Akurat Tsunami & Analisis Risiko) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, pemodelan prediksi tsunami berbasis kecerdasan buatan (AI) model ONNX dan metode Heuristik, serta pengambilan data gempa dari API eksternal secara terotomasi untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ const About: React.FC = () => {
               icon={<PieChart className="h-6 w-6 text-white" />}
               color="bg-purple-500"
               title="Grafik dan Statistik Prediksi"
-              description="Output model CNN ditampilkan dalam bentuk grafik tren, kartu statistik tinggi gelombang maksimum, estimasi waktu tiba tsunami (ETA), dan luas area terdampak untuk mendukung analisis kuantitatif."
+              description="Output perhitungan prediksi ditampilkan dalam bentuk grafik tren, kartu statistik tinggi gelombang maksimum, estimasi waktu tiba tsunami (ETA), dan luas area terdampak untuk mendukung analisis kuantitatif."
             />
 
             <FeatureCard 

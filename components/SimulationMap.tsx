@@ -7,6 +7,8 @@ import Point from '@arcgis/core/geometry/Point';
 import Polygon from '@arcgis/core/geometry/Polygon';
 import SimpleMarkerSymbol from '@arcgis/core/symbols/SimpleMarkerSymbol';
 import SimpleFillSymbol from '@arcgis/core/symbols/SimpleFillSymbol';
+import BasemapGallery from '@arcgis/core/widgets/BasemapGallery';
+import Expand from '@arcgis/core/widgets/Expand';
 
 interface SimulationMapProps {
     tsunamiData?: {
@@ -43,7 +45,7 @@ const SimulationMap: React.FC<SimulationMapProps> = ({ tsunamiData, onMapClick }
 
         // Initialize Map
         const map = new Map({
-            basemap: 'satellite',
+            basemap: 'oceans',
             ground: 'world-elevation',
             layers: [graphicsLayer, clickMarkerLayer],
         });
@@ -61,16 +63,27 @@ const SimulationMap: React.FC<SimulationMapProps> = ({ tsunamiData, onMapClick }
                 tilt: 0,
                 heading: 0,
             },
-            environment: {
-                lighting: {
-                    date: new Date(),
-                    directShadowsEnabled: true,
-                },
-            },
             ui: {
-                components: []
+                components: ["zoom", "compass", "navigation-toggle"] // Memunculkan kembali kontrol dasar (opsional tapi baik)
             },
         });
+
+        // Widget Galeri Peta
+        const basemapGallery = new BasemapGallery({
+            view: sceneView,
+            // Opsional: Batasi basemap yang ditampilkan jika diperlukan, atau biarkan default ArcGIS
+        });
+
+        // Masukkan galeri ke dalam tombol Expand agar rapi
+        const bgExpand = new Expand({
+            view: sceneView,
+            content: basemapGallery,
+            expandTooltip: "Ubah Tampilan Peta",
+            expandIcon: "basemap"
+        });
+
+        // Tambahkan ke pojok kanan atas
+        sceneView.ui.add(bgExpand, "top-right");
 
         setView(sceneView);
 

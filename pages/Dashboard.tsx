@@ -297,6 +297,22 @@ const SimulationView: React.FC = () => {
         <SimulationForm onSubmit={handleSimulation} isLoading={loading} selectedLocation={selectedLocation} />
       </div>
 
+      {/* Prediction Panel - Between Form and Map */}
+      {predictionData && (
+        <PredictionPanel
+          data={{
+            eta: predictionData.prediction.eta,
+            maxWaveHeight: predictionData.prediction.maxWaveHeight,
+            affectedArea: predictionData.prediction.affectedArea,
+            tsunamiCategory: predictionData.prediction.tsunamiCategory,
+            estimatedCasualties: predictionData.prediction.estimatedCasualties,
+            impactZones: predictionData.impactZones,
+          }}
+          isVisible={showPanel}
+          onClose={() => setShowPanel(false)}
+        />
+      )}
+
       {/* Map Section - Full Width */}
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
         <div className="h-[500px] lg:h-[700px] relative">
@@ -313,24 +329,9 @@ const SimulationView: React.FC = () => {
               <div className="bg-white rounded-lg p-8 text-center">
                 <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mx-auto mb-4"></div>
                 <p className="text-lg font-semibold text-gray-800">Memproses Simulasi...</p>
-                <p className="text-sm text-gray-600 mt-2">Model SSL-ViT-CNN sedang memprediksi</p>
+                <p className="text-sm text-gray-600 mt-2">Model AI (ONNX) dan Heuristik sedang memprediksi...</p>
               </div>
             </div>
-          )}
-
-          {predictionData && (
-            <PredictionPanel
-              data={{
-                eta: predictionData.prediction.eta,
-                maxWaveHeight: predictionData.prediction.maxWaveHeight,
-                affectedArea: predictionData.prediction.affectedArea,
-                tsunamiCategory: predictionData.prediction.tsunamiCategory,
-                estimatedCasualties: predictionData.prediction.estimatedCasualties,
-                impactZones: predictionData.impactZones,
-              }}
-              isVisible={showPanel}
-              onClose={() => setShowPanel(false)}
-            />
           )}
         </div>
       </div>

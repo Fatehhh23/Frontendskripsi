@@ -46,23 +46,28 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
   const validateForm = (): boolean => {
     const newErrors: Partial<Record<keyof EarthquakeParams, string>> = {};
 
+    const mag = Number(formData.magnitude) || 0;
+    const dep = Number(formData.depth) || 0;
+    const lat = Number(formData.latitude) || 0;
+    const lon = Number(formData.longitude) || 0;
+
     // Validasi magnitude (3.0 - 9.5)
-    if (formData.magnitude < 3.0 || formData.magnitude > 9.5) {
+    if (mag < 3.0 || mag > 9.5) {
       newErrors.magnitude = 'Magnitudo harus antara 3.0 - 9.5';
     }
 
     // Validasi depth (1 - 700 km)
-    if (formData.depth < 1 || formData.depth > 700) {
+    if (dep < 1 || dep > 700) {
       newErrors.depth = 'Kedalaman harus antara 1 - 700 KM';
     }
 
     // Validasi latitude (-90 to 90)
-    if (formData.latitude < -90 || formData.latitude > 90) {
+    if (lat < -90 || lat > 90) {
       newErrors.latitude = 'Latitude harus antara -90 hingga 90';
     }
 
     // Validasi longitude (-180 to 180)
-    if (formData.longitude < -180 || formData.longitude > 180) {
+    if (lon < -180 || lon > 180) {
       newErrors.longitude = 'Longitude harus antara -180 hingga 180';
     }
 
@@ -70,8 +75,8 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
     // Jika mode HEURISTIC, validasi ini dilewati (bebas lokasi)
     if (formData.mode === 'AI') {
       if (
-        formData.latitude < -7.0 || formData.latitude > -5.0 ||
-        formData.longitude < 104.5 || formData.longitude > 106.5
+        lat < -7.0 || lat > -5.0 ||
+        lon < 104.5 || lon > 106.5
       ) {
         newErrors.latitude = 'Mode AI hanya akurat di Selat Sunda (-7.0 s/d -5.0)';
         newErrors.longitude = 'Mode AI hanya akurat di Selat Sunda (104.5 s/d 106.5)';
@@ -90,16 +95,29 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
     e.preventDefault();
 
     if (validateForm()) {
-      onSubmit(formData);
+      onSubmit({
+        ...formData,
+        magnitude: Number(formData.magnitude) || 0,
+        depth: Number(formData.depth) || 0,
+        latitude: Number(formData.latitude) || 0,
+        longitude: Number(formData.longitude) || 0,
+      });
     }
 
   };
 
   const handleChange = (field: keyof EarthquakeParams, value: string) => {
+    let finalValue: any = value;
+    if (value === '') {
+      finalValue = ''; // Mengizinkan field kosong saat dihapus (tidak dipaksa jadi 0)
+    } else if (!value.endsWith('.')) {
+      finalValue = Number(value); // Mencegah 0 di depan (08 -> 8)
+    }
+
     setFormData(prev => ({
       ...prev,
-      [field]: parseFloat(value) || 0,
-    }));
+      [field]: finalValue,
+    } as any));
 
     // Clear error saat user mulai mengetik
     if (errors[field]) {

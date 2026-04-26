@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { AlertTriangle, Clock, Waves, MapPin, TrendingUp, Users } from 'lucide-react';
+import { AlertTriangle, Clock, Waves, MapPin, TrendingUp, Users, ChevronDown, ChevronUp, X } from 'lucide-react';
 
 interface PredictionData {
   eta: number; // Estimated Time of Arrival (menit)
@@ -24,6 +24,7 @@ interface PredictionPanelProps {
 
 const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onClose }) => {
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [showZones, setShowZones] = useState(false);
 
   // Countdown timer untuk ETA
   useEffect(() => {
@@ -46,33 +47,23 @@ const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onCl
 
   if (!isVisible || !data) return null;
 
-  const getCategoryColor = (category: string) => {
+  const getCategoryGradient = (category: string) => {
     switch (category) {
-      case 'Low':
-        return 'bg-yellow-500';
-      case 'Medium':
-        return 'bg-orange-500';
-      case 'High':
-        return 'bg-red-500';
-      case 'Extreme':
-        return 'bg-purple-600';
-      default:
-        return 'bg-gray-500';
+      case 'Low': return 'from-amber-400 to-orange-500';
+      case 'Medium': return 'from-orange-500 to-red-500';
+      case 'High': return 'from-red-600 to-rose-600';
+      case 'Extreme': return 'from-purple-600 to-indigo-800';
+      default: return 'from-gray-500 to-gray-700';
     }
   };
 
   const getCategoryText = (category: string) => {
     switch (category) {
-      case 'Low':
-        return 'Bahaya Rendah';
-      case 'Medium':
-        return 'Bahaya Sedang';
-      case 'High':
-        return 'Bahaya Tinggi';
-      case 'Extreme':
-        return 'Bahaya Ekstrem';
-      default:
-        return 'Unknown';
+      case 'Low': return 'Bahaya Rendah';
+      case 'Medium': return 'Bahaya Sedang';
+      case 'High': return 'Bahaya Tinggi';
+      case 'Extreme': return 'Bahaya Ekstrem';
+      default: return 'Unknown';
     }
   };
 
@@ -83,129 +74,134 @@ const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onCl
   };
 
   return (
-    <div className="absolute top-4 left-4 right-4 md:right-auto bottom-36 md:w-[380px] bg-white rounded-xl shadow-2xl border border-gray-200 overflow-y-auto animate-slide-in-left z-[1000]">
-      {/* Header with Alert */}
-      <div className={`${getCategoryColor(data.tsunamiCategory)} p-4 text-white`}>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-6 h-6 animate-pulse" />
-            <h3 className="font-bold text-lg">Peringatan Tsunami</h3>
+    <div className="w-full bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden mb-2 animate-fade-in relative">
+      {/* Top Main Panel (Horizontal on Desktop) */}
+      <div className="flex flex-col lg:flex-row">
+
+        {/* Left: Alert Status */}
+        <div className={`lg:w-1/4 p-5 flex flex-col justify-center relative overflow-hidden bg-gradient-to-br ${getCategoryGradient(data.tsunamiCategory)} text-white`}>
+          <div className="relative z-10 flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <AlertTriangle className="w-6 h-6 animate-pulse drop-shadow-md" />
+                <h3 className="font-bold text-lg leading-tight drop-shadow-md">Peringatan Tsunami</h3>
+              </div>
+              <p className="text-sm font-medium opacity-95 drop-shadow-md">{getCategoryText(data.tsunamiCategory)}</p>
+            </div>
+            {onClose && (
+              <button
+                onClick={onClose}
+                className="lg:hidden bg-black/20 hover:bg-black/30 text-white rounded-full p-1.5 transition backdrop-blur-md border border-white/10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
+
+          {countdown !== null && countdown > 0 && (
+            <div className="mt-4 flex items-center gap-3 bg-black/30 rounded-xl p-3 backdrop-blur-md border border-white/20 w-fit shadow-inner">
+              <Clock className="w-5 h-5 animate-spin-slow text-red-100" style={{ animationDuration: '3s' }} />
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-white/80 font-bold mb-0.5">Waktu Tiba</div>
+                <div className="text-2xl font-bold font-mono leading-none tracking-wider text-white">{formatCountdown(countdown)}</div>
+              </div>
+            </div>
+          )}
+          <Waves className="absolute -bottom-6 -right-6 w-32 h-32 opacity-15" />
+        </div>
+
+        {/* Middle: Key Metrics */}
+        <div className="lg:w-2/4 p-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
+            <Clock className="w-5 h-5 text-blue-600 mb-1" />
+            <span className="text-[11px] text-blue-800 font-semibold mb-1 uppercase tracking-wide">ETA Gelombang</span>
+            <span className="text-xl font-bold text-blue-900">{data.eta} <span className="text-xs font-medium">min</span></span>
+          </div>
+
+          <div className="bg-rose-50 p-3 rounded-xl border border-rose-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
+            <Waves className="w-5 h-5 text-rose-600 mb-1" />
+            <span className="text-[11px] text-rose-800 font-semibold mb-1 uppercase tracking-wide">Tinggi Max</span>
+            <span className="text-xl font-bold text-rose-900">{data.maxWaveHeight.toFixed(1)} <span className="text-xs font-medium">m</span></span>
+          </div>
+
+          <div className="bg-amber-50 p-3 rounded-xl border border-amber-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
+            <MapPin className="w-5 h-5 text-amber-600 mb-1" />
+            <span className="text-[11px] text-amber-800 font-semibold mb-1 uppercase tracking-wide">Area Terdampak</span>
+            <span className="text-xl font-bold text-amber-900">{data.affectedArea.toFixed(1)} <span className="text-xs font-medium">km²</span></span>
+          </div>
+
+          {data.estimatedCasualties !== undefined ? (
+            <div className="bg-purple-50 p-3 rounded-xl border border-purple-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
+              <Users className="w-5 h-5 text-purple-600 mb-1" />
+              <span className="text-[11px] text-purple-800 font-semibold mb-1 uppercase tracking-wide">Est. Korban</span>
+              <span className="text-xl font-bold text-purple-900">{data.estimatedCasualties.toLocaleString()}</span>
+            </div>
+          ) : (
+            <div className="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col items-center justify-center text-center">
+              <Users className="w-5 h-5 text-gray-400 mb-1" />
+              <span className="text-[11px] text-gray-500 font-semibold mb-1 uppercase tracking-wide">Est. Korban</span>
+              <span className="text-xl font-bold text-gray-600">-</span>
+            </div>
+          )}
+        </div>
+
+        {/* Right: Actions */}
+        <div className="lg:w-1/4 p-4 border-t lg:border-t-0 lg:border-l border-gray-100 bg-gray-50/50 flex flex-col justify-center gap-3 relative">
           {onClose && (
             <button
               onClick={onClose}
-              className="hover:bg-white/20 rounded-full p-1 transition"
+              className="hidden lg:flex absolute top-2 right-2 text-gray-400 hover:text-gray-700 bg-white hover:bg-gray-100 rounded-full p-1.5 transition shadow-sm border border-gray-200"
             >
-              ✕
+              <X className="w-4 h-4" />
             </button>
           )}
+          <button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all hover:shadow-lg flex items-center justify-center gap-2 group transform active:scale-95 mt-4 lg:mt-0">
+            <AlertTriangle className="w-4 h-4 group-hover:scale-110 transition-transform" />
+            Aktifkan Evakuasi
+          </button>
+
+          <button
+            onClick={() => setShowZones(!showZones)}
+            className="w-full text-xs font-bold text-gray-600 hover:text-blue-600 bg-white border border-gray-200 hover:border-blue-200 py-2 rounded-lg flex items-center justify-center gap-1 transition-colors shadow-sm"
+          >
+            {showZones ? 'Tutup Detail Zona' : `Lihat ${data.impactZones.length} Zona Terdampak`}
+            {showZones ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+          </button>
         </div>
-        <p className="text-sm mt-1 font-semibold">{getCategoryText(data.tsunamiCategory)}</p>
       </div>
 
-      {/* Countdown Timer */}
-      {countdown !== null && countdown > 0 && (
-        <div className="bg-red-50 border-b-2 border-red-200 p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-red-800">Waktu Tiba Gelombang</span>
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-red-600 animate-pulse" />
-              <span className="text-2xl font-bold text-red-600 font-mono">
-                {formatCountdown(countdown)}
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Main Statistics */}
-      <div className="p-4 space-y-3">
-        <div className="grid grid-cols-2 gap-3">
-          {/* ETA */}
-          <div className="bg-blue-50 p-3 rounded-lg border border-blue-200">
-            <div className="flex items-center gap-2 mb-1">
-              <Clock className="w-4 h-4 text-blue-600" />
-              <span className="text-xs font-medium text-blue-900">ETA</span>
-            </div>
-            <p className="text-2xl font-bold text-blue-700">{data.eta} min</p>
-          </div>
-
-          {/* Max Wave Height */}
-          <div className="bg-red-50 p-3 rounded-lg border border-red-200">
-            <div className="flex items-center gap-2 mb-1">
-              <Waves className="w-4 h-4 text-red-600" />
-              <span className="text-xs font-medium text-red-900">Tinggi Max</span>
-            </div>
-            <p className="text-2xl font-bold text-red-700">{data.maxWaveHeight.toFixed(1)} m</p>
-          </div>
-
-          {/* Affected Area */}
-          <div className="bg-orange-50 p-3 rounded-lg border border-orange-200">
-            <div className="flex items-center gap-2 mb-1">
-              <MapPin className="w-4 h-4 text-orange-600" />
-              <span className="text-xs font-medium text-orange-900">Area Terdampak</span>
-            </div>
-            <p className="text-2xl font-bold text-orange-700">{data.affectedArea.toFixed(1)} km²</p>
-          </div>
-
-          {/* Casualties */}
-          {data.estimatedCasualties !== undefined && (
-            <div className="bg-purple-50 p-3 rounded-lg border border-purple-200">
-              <div className="flex items-center gap-2 mb-1">
-                <Users className="w-4 h-4 text-purple-600" />
-                <span className="text-xs font-medium text-purple-900">Est. Korban</span>
-              </div>
-              <p className="text-2xl font-bold text-purple-700">
-                {data.estimatedCasualties.toLocaleString()}
-              </p>
-            </div>
-          )}
-        </div>
-
-        {/* Impact Zones */}
-        <div className="border-t pt-3">
-          <h4 className="font-bold text-sm text-gray-800 mb-2 flex items-center gap-2">
-            <TrendingUp className="w-4 h-4" />
-            Zona Terdampak
+      {/* Expandable Zones Section */}
+      {showZones && (
+        <div className="border-t border-gray-200 bg-gray-50 p-4 animate-slide-down">
+          <h4 className="font-bold text-sm text-gray-800 mb-3 flex items-center gap-2 bg-white inline-flex px-3 py-1.5 rounded-lg border border-gray-200 shadow-sm">
+            <TrendingUp className="w-4 h-4 text-blue-500" />
+            Detail Peringatan Berdasarkan Zona
           </h4>
-          <div className="space-y-2 max-h-48 overflow-y-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 max-h-64 overflow-y-auto pr-1 pb-1">
             {data.impactZones.map((zone, index) => (
-              <div
-                key={index}
-                className="bg-gray-50 p-3 rounded-lg border border-gray-200 hover:bg-gray-100 transition"
-              >
-                <div className="flex justify-between items-start mb-1">
-                  <span className="font-semibold text-sm text-gray-800">{zone.name}</span>
-                  <span className="text-xs text-gray-600">{zone.distance.toFixed(1)} km</span>
+              <div key={index} className="bg-white p-3.5 rounded-xl border border-gray-200 shadow-sm hover:border-blue-300 transition-colors">
+                <div className="flex justify-between items-start mb-3">
+                  <span className="font-bold text-sm text-gray-800 truncate pr-2" title={zone.name}>{zone.name}</span>
+                  <span className="text-[10px] font-bold bg-gray-100 border border-gray-200 px-2 py-0.5 rounded-md text-gray-600 whitespace-nowrap">
+                    {zone.distance.toFixed(1)} km
+                  </span>
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div>
-                    <span className="text-gray-600">ETA: </span>
-                    <span className="font-semibold text-blue-600">{zone.eta} min</span>
+                <div className="flex items-center justify-between bg-gray-50 rounded-lg p-2 border border-gray-100">
+                  <div className="flex flex-col">
+                    <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">ETA</span>
+                    <span className="font-bold text-sm text-blue-700">{zone.eta}m</span>
                   </div>
-                  <div>
-                    <span className="text-gray-600">Tinggi: </span>
-                    <span className="font-semibold text-red-600">{zone.waveHeight.toFixed(1)} m</span>
+                  <div className="w-px h-6 bg-gray-300"></div>
+                  <div className="flex flex-col text-right">
+                    <span className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">Tinggi</span>
+                    <span className="font-bold text-sm text-rose-700">{zone.waveHeight.toFixed(1)}m</span>
                   </div>
                 </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Action Buttons */}
-      <div className="border-t p-4 bg-gray-50">
-        <button className="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 rounded-lg transition flex items-center justify-center gap-2">
-          <AlertTriangle className="w-5 h-5" />
-          Aktifkan Evakuasi
-        </button>
-      </div>
-
-      {/* Timestamp */}
-      <div className="px-4 pb-3 text-xs text-gray-500 text-center">
-        Diperbarui: {new Date().toLocaleString('id-ID')}
-      </div>
+      )}
     </div>
   );
 };

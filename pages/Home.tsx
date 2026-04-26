@@ -30,7 +30,7 @@ const Home: React.FC = () => {
               </h2>
 
               <p className="text-lg text-slate-500 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                AVATAR adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, model Convolutional Neural Network (CNN), serta data gempa Real-Time dari lembaga resmi, AVATAR membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
+                AVATAR adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, algoritma kecerdasan buatan (AI) berbasis ONNX dan metode Heuristik, serta data gempa Real-Time dari lembaga resmi, AVATAR membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
               </p>
 
 

@@ -31,7 +31,7 @@ const RealtimeMap: React.FC<RealtimeMapProps> = ({ tsunamiData, onEarthquakeSele
 
         // Initialize Map
         const map = new Map({
-            basemap: 'satellite',
+            basemap: 'oceans', // Peta laut jernih & cerah
             ground: 'world-elevation',
             layers: [realtimeLayer],
         });
@@ -48,12 +48,6 @@ const RealtimeMap: React.FC<RealtimeMapProps> = ({ tsunamiData, onEarthquakeSele
                 },
                 tilt: 0,
                 heading: 0,
-            },
-            environment: {
-                lighting: {
-                    date: new Date(),
-                    directShadowsEnabled: true,
-                },
             },
             ui: {
                 components: [], // Hide default UI

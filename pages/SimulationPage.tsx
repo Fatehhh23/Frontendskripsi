@@ -120,8 +120,25 @@ const SimulationPage: React.FC = () => {
             <SimulationForm onSubmit={handleSimulation} isLoading={isLoading} selectedLocation={selectedLocation} />
           </div>
 
-          {/* Map Section */}
-          <div className="lg:col-span-2 relative">
+          {/* Map & Prediction Section */}
+          <div className="lg:col-span-2 flex flex-col gap-4 relative">
+            
+            {/* Prediction Panel Notification - Dipindah ke luar atas peta */}
+            {predictionData && (
+              <PredictionPanel
+                data={{
+                  eta: predictionData.prediction.eta,
+                  maxWaveHeight: predictionData.prediction.maxWaveHeight,
+                  affectedArea: predictionData.prediction.affectedArea,
+                  tsunamiCategory: predictionData.prediction.tsunamiCategory,
+                  estimatedCasualties: predictionData.prediction.estimatedCasualties,
+                  impactZones: predictionData.impactZones,
+                }}
+                isVisible={showPanel}
+                onClose={() => setShowPanel(false)}
+              />
+            )}
+
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-[600px] relative">
                 <SimulationMap
@@ -143,21 +160,7 @@ const SimulationPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Prediction Panel Overlay */}
-                {predictionData && (
-                  <PredictionPanel
-                    data={{
-                      eta: predictionData.prediction.eta,
-                      maxWaveHeight: predictionData.prediction.maxWaveHeight,
-                      affectedArea: predictionData.prediction.affectedArea,
-                      tsunamiCategory: predictionData.prediction.tsunamiCategory,
-                      estimatedCasualties: predictionData.prediction.estimatedCasualties,
-                      impactZones: predictionData.impactZones,
-                    }}
-                    isVisible={showPanel}
-                    onClose={() => setShowPanel(false)}
-                  />
-                )}
+                {/* Panel sudah dipindah ke atas peta */}
               </div>
             </div>
           </div>
