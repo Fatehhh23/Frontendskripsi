@@ -10,7 +10,7 @@ const About: React.FC = () => {
         <div className="max-w-3xl mx-auto text-center mb-20">
           <h1 className="text-4xl font-bold text-slate-900 tracking-tight mb-6">Tentang AVATAR</h1>
           <p className="text-lg text-slate-600 leading-relaxed">
-            AVATAR (Analisis Visual Akurat Tsunami & Analisis Risiko) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, pemodelan prediksi tsunami berbasis kecerdasan buatan (AI) model ONNX dan metode Heuristik, serta pengambilan data gempa dari API eksternal secara terotomasi untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
+            AVATAR (Analisis Visual Akurat Tsunami & Analisis Risiko) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, pemodelan prediksi tsunami berbasis kecerdasan buatan (AI) model PyTorch dan metode Heuristik, serta pengambilan data gempa dari API eksternal secara terotomasi untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
           </p>
         </div>
 
@@ -20,39 +20,44 @@ const About: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             
             <FeatureCard 
-              icon={<Sliders className="h-6 w-6 text-white" />}
-              color="bg-blue-500"
+              icon={<img src="/assets/manual_sim.png" alt="Ikon Simulasi Manual" loading="lazy" className="w-full h-full object-contain" />}
+              color="bg-white"
               title="Simulasi Manual Tsunami"
               description="Pengguna dapat memasukkan parameter gempa seperti magnitudo, kedalaman, dan koordinat episenter untuk menjalankan skenario simulasi tsunami secara mandiri dan melihat dampaknya pada peta."
             />
 
+
             <FeatureCard 
-              icon={<Radio className="h-6 w-6 text-white" />}
-              color="bg-red-500"
+              icon={<img src="/assets/realtime_analysis.png" alt="Ikon Analisis Real-Time" loading="lazy" className="w-full h-full object-contain" />}
+              color="bg-white"
               title="Analisis Real-Time"
               description="Sistem mengambil data gempa terkini dari API lembaga resmi (misalnya BMKG/NOAA) dan secara otomatis menjalankan prediksi tsunami, menampilkan peta risiko dan status peringatan di dashboard."
             />
 
+
             <FeatureCard 
-              icon={<Map className="h-6 w-6 text-white" />}
-              color="bg-emerald-500"
+              icon={<img src="/assets/webgis_map.png" alt="Ikon WebGIS Map" loading="lazy" className="w-full h-full object-contain" />}
+              color="bg-white"
               title="WebGIS Peta Risiko Interaktif"
               description="AVATAR menampilkan zona risiko tsunami dalam bentuk poligon berwarna, marker episenter, dan informasi detail melalui pop-up, sehingga pengguna dapat membaca tingkat bahaya di lokasi tertentu dengan cepat."
             />
 
+
             <FeatureCard 
-              icon={<PieChart className="h-6 w-6 text-white" />}
-              color="bg-purple-500"
+              icon={<img src="/assets/stats_chart.png" alt="Ikon Statistik" loading="lazy" className="w-full h-full object-contain" />}
+              color="bg-white"
               title="Grafik dan Statistik Prediksi"
               description="Output perhitungan prediksi ditampilkan dalam bentuk grafik tren, kartu statistik tinggi gelombang maksimum, estimasi waktu tiba tsunami (ETA), dan luas area terdampak untuk mendukung analisis kuantitatif."
             />
 
+
             <FeatureCard 
-              icon={<History className="h-6 w-6 text-white" />}
-              color="bg-orange-500"
+              icon={<img src="/assets/history_log.png" alt="Ikon Riwayat" loading="lazy" className="w-full h-full object-contain" />}
+              color="bg-white"
               title="Riwayat Simulasi dan Analisis"
               description="Setiap simulasi dan hasil analisis tersimpan dalam basis data sehingga dapat ditinjau kembali untuk keperluan pembelajaran, evaluasi, maupun penelitian lanjutan."
             />
+
           </div>
         </div>
 
@@ -96,9 +101,10 @@ const About: React.FC = () => {
 
 const FeatureCard: React.FC<{ icon: React.ReactNode; color: string; title: string; description: string }> = ({ icon, color, title, description }) => (
   <div className="group bg-white p-8 rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-    <div className={`w-12 h-12 ${color} rounded-xl flex items-center justify-center mb-6 shadow-md group-hover:scale-110 transition-transform`}>
+    <div className={`w-16 h-16 ${color} rounded-xl flex items-center justify-center mb-6 shadow-sm border border-slate-100 group-hover:scale-110 transition-transform p-2`}>
       {icon}
     </div>
+
     <h3 className="text-xl font-bold text-slate-900 mb-3">{title}</h3>
     <p className="text-slate-500 leading-relaxed text-sm">{description}</p>
   </div>

@@ -30,7 +30,7 @@ const Home: React.FC = () => {
               </h2>
 
               <p className="text-lg text-slate-500 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                AVATAR adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, algoritma kecerdasan buatan (AI) berbasis ONNX dan metode Heuristik, serta data gempa Real-Time dari lembaga resmi, AVATAR membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
+                AVATAR adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, algoritma kecerdasan buatan (AI) berbasis PyTorch dan metode Heuristik, serta data gempa Real-Time dari lembaga resmi, AVATAR membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
               </p>
 
 
@@ -83,44 +83,48 @@ const Home: React.FC = () => {
 
           {/* Minimalist Features Grid - Jarak dikurangi dari mt-20 jadi mt-12 */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform text-blue-600">
-                <Zap className="h-6 w-6" />
+            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group text-center lg:text-left">
+              <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform mx-auto lg:mx-0 p-2">
+                <img src="/assets/manual_sim.png" alt="Ikon Simulasi Manual" loading="lazy" className="w-full h-full object-contain" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">Simulasi Manual</h3>
+
               <p className="text-sm text-slate-500 leading-relaxed">
                 Simulasi manual berdasarkan parameter gempa (magnitudo, kedalaman, koordinat episenter).
               </p>
             </div>
 
 
-            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform text-red-500">
-                <Globe className="h-6 w-6" />
+            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group text-center lg:text-left">
+              <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform mx-auto lg:mx-0 p-2">
+                <img src="/assets/realtime_analysis.png" alt="Ikon Analisis Real-Time" loading="lazy" className="w-full h-full object-contain" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">Analisis Real-Time</h3>
+
               <p className="text-sm text-slate-500 leading-relaxed">
                 Analisis Real-Time dari data gempa resmi (BMKG/NOAA) dengan pembaruan otomatis.
               </p>
             </div>
 
 
-            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform text-green-500">
-                <Map className="h-6 w-6" />
+            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group text-center lg:text-left">
+              <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform mx-auto lg:mx-0 p-2">
+                <img src="/assets/webgis_viz.png" alt="Ikon Visualisasi WebGIS" loading="lazy" className="w-full h-full object-contain" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">Visualisasi WebGIS</h3>
+
               <p className="text-sm text-slate-500 leading-relaxed">
                 Visualisasi peta interaktif berbasis ArcGIS dengan zona risiko dan area terdampak.
               </p>
             </div>
 
 
-            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center mb-4 shadow-sm group-hover:scale-110 transition-transform text-purple-500">
-                <BarChart3 className="h-6 w-6" />
+            <div className="p-6 bg-slate-50 rounded-2xl hover:bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-transparent hover:border-slate-100 group text-center lg:text-left">
+              <div className="w-16 h-16 bg-white rounded-xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform mx-auto lg:mx-0 p-2">
+                <img src="/assets/stats_graphic.png" alt="Ikon Grafik & Statistik" loading="lazy" className="w-full h-full object-contain" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">Grafik & Statistik</h3>
+
               <p className="text-sm text-slate-500 leading-relaxed">
                 Grafik tren tinggi gelombang, estimasi waktu tiba tsunami, dan ringkasan statistik.
               </p>
@@ -144,7 +148,8 @@ const Home: React.FC = () => {
           <div className="inline-block">
             <img
               src="/assets/logo-avatar.png"
-              alt="AVATAR Logo"
+              alt="Logo AVATAR Besar"
+              loading="lazy"
               className="w-64 h-64 object-contain"
             />
           </div>

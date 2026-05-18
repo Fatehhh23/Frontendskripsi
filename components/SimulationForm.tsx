@@ -13,11 +13,13 @@ interface EarthquakeParams {
 
 interface SimulationFormProps {
   onSubmit: (params: EarthquakeParams) => void;
+  onModeChange?: (mode: 'AI' | 'HEURISTIC') => void;
   isLoading?: boolean;
   selectedLocation?: { lat: number; lon: number } | null;
 }
 
-const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = false, selectedLocation }) => {
+
+const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, onModeChange, isLoading = false, selectedLocation }) => {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
@@ -35,12 +37,13 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
     if (selectedLocation) {
       setFormData(prev => ({
         ...prev,
-        mode: 'HEURISTIC', // Switch ke mode manual/umum agar input koordinat bisa dipakai bebas
         latitude: parseFloat(selectedLocation.lat.toFixed(4)),
         longitude: parseFloat(selectedLocation.lon.toFixed(4))
       }));
     }
   }, [selectedLocation]);
+
+
 
   // Validasi input
   const validateForm = (): boolean => {
@@ -89,7 +92,9 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
 
   const handleModeAIClick = () => {
     setFormData(prev => ({ ...prev, mode: 'AI' }));
+    onModeChange?.('AI');
   };
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -168,7 +173,7 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
     <div className="bg-white rounded-lg shadow-lg p-6 space-y-6">
       <div className="border-b pb-4">
         <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
-          <Activity className="w-6 h-6 text-blue-600" />
+          <img src="/assets/simulation_form_icon.png" alt="Simulasi" className="w-8 h-8 object-contain" />
           Simulasi Tsunami Interaktif
         </h2>
         <p className="text-sm text-gray-600 mt-1">
@@ -193,20 +198,24 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
                   : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
                 }`}
             >
-              <Layers className="w-6 h-6 mb-2" />
+              <img src="/assets/ai_mode_icon.png" alt="Mode AI" className="w-10 h-10 mb-2 object-contain" />
               <span className="font-bold text-sm">Mode AI</span>
               <span className="text-xs opacity-75">Presisi (Selat Sunda)</span>
             </button>
 
             <button
               type="button"
-              onClick={() => setFormData(prev => ({ ...prev, mode: 'HEURISTIC' }))}
+              onClick={() => {
+                setFormData(prev => ({ ...prev, mode: 'HEURISTIC' }));
+                onModeChange?.('HEURISTIC');
+              }}
               className={`flex flex-col items-center justify-center p-3 rounded-lg border-2 transition-all ${formData.mode === 'HEURISTIC'
+
                 ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm'
                 : 'border-slate-200 bg-white text-slate-500 hover:border-slate-300'
                 }`}
             >
-              <Activity className="w-6 h-6 mb-2" />
+              <img src="/assets/general_mode_icon.png" alt="Mode Umum" className="w-10 h-10 mb-2 object-contain" />
               <span className="font-bold text-sm">Mode Umum</span>
               <span className="text-xs opacity-75">Estimasi (Bebas)</span>
             </button>
@@ -272,13 +281,12 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
           <p className="text-xs text-gray-500 mt-1">Kedalaman pusat gempa (Kilometer)</p>
         </div>
 
-        {/* Coordinates - CONDITIONAL RENDER */}
-        {formData.mode === 'AI' ? (
-          /* AI MODE: Dropdown Selection Only */
+        {/* Coordinates - Unified Input for Both Modes */}
+        <div className="space-y-4">
           <div>
             <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
               <MapPin className="w-4 h-4" />
-              Lokasi (Area Selat Sunda)
+              Pilih Lokasi Cepat (Preset)
             </label>
             <select
               onChange={handlePresetChange}
@@ -286,92 +294,63 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
               disabled={isLoading}
               defaultValue=""
             >
-              <option value="" disabled>-- Pilih Lokasi Simulasi --</option>
+              <option value="" disabled>-- Pilih Lokasi Simulasi (Opsional) --</option>
               {presetLocations.map((loc) => (
                 <option key={loc.name} value={loc.name}>
-                  {loc.name} (Lot: {loc.lat}, Lon: {loc.lon})
+                  {loc.name} (Lat: {loc.lat}, Lon: {loc.lon})
                 </option>
               ))}
             </select>
-            <div className="mt-2 text-xs text-blue-600 flex items-center gap-1">
-              <MapPin className="w-3 h-3" />
-              <span>Koordinat terpilih: {formData.latitude}, {formData.longitude}</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                <MapPin className="w-4 h-4" />
+                Latitude
+              </label>
+              <input
+                type="number"
+                step="0.0001"
+                min="-90"
+                max="90"
+                value={formData.latitude}
+                onChange={(e) => handleChange('latitude', e.target.value)}
+                className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${errors.latitude ? 'border-red-500' : 'border-gray-300'}`}
+                disabled={isLoading}
+              />
+              {errors.latitude && (
+                <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3" />
+                  {errors.latitude}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
+                <MapPin className="w-4 h-4" />
+                Longitude
+              </label>
+              <input
+                type="number"
+                step="0.0001"
+                min="-180"
+                max="180"
+                value={formData.longitude}
+                onChange={(e) => handleChange('longitude', e.target.value)}
+                className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${errors.longitude ? 'border-red-500' : 'border-gray-300'}`}
+                disabled={isLoading}
+              />
+              {errors.longitude && (
+                <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3" />
+                  {errors.longitude}
+                </p>
+              )}
             </div>
           </div>
-        ) : (
-          /* HEURISTIC MODE: Free Input + Presets */
-          <>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
-                  <MapPin className="w-4 h-4" />
-                  Latitude
-                </label>
-                <input
-                  type="number"
-                  step="0.001"
-                  min="-90"
-                  max="90"
-                  value={formData.latitude}
-                  onChange={(e) => handleChange('latitude', e.target.value)}
-                  className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${errors.latitude ? 'border-red-500' : 'border-gray-300'
-                    }`}
-                  disabled={isLoading}
-                />
-                {errors.latitude && (
-                  <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    {errors.latitude}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <label className="flex items-center gap-2 text-sm font-semibold text-gray-700 mb-2">
-                  <MapPin className="w-4 h-4" />
-                  Longitude
-                </label>
-                <input
-                  type="number"
-                  step="0.001"
-                  min="-180"
-                  max="180"
-                  value={formData.longitude}
-                  onChange={(e) => handleChange('longitude', e.target.value)}
-                  className={`w-full px-4 py-3 border-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition ${errors.longitude ? 'border-red-500' : 'border-gray-300'
-                    }`}
-                  disabled={isLoading}
-                />
-                {errors.longitude && (
-                  <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
-                    <AlertCircle className="w-3 h-3" />
-                    {errors.longitude}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Manual Preset Buttons (Only for Heuristic/Free Mode) */}
-            <div>
-              <label className="text-sm font-semibold text-gray-700 mb-2 block">
-                Lokasi Preset
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {presetLocations.slice(0, 3).map((preset) => (
-                  <button
-                    key={preset.name}
-                    type="button"
-                    onClick={() => applyPreset(preset)}
-                    className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-blue-100 text-gray-700 hover:text-blue-700 rounded-md transition border border-gray-300 hover:border-blue-400"
-                    disabled={isLoading}
-                  >
-                    {preset.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </>
-        )}
+        </div>
 
         {/* Submit Button */}
         <button
@@ -401,7 +380,7 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, isLoading = f
       {/* Info Panel */}
       <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <p className="text-xs text-blue-800">
-          <strong>Catatan:</strong> Simulasi ini menggunakan model SSL-ViT-CNN untuk prediksi cepat.
+          <strong>Catatan:</strong> Simulasi ini menggunakan model PyTorch untuk prediksi cepat.
           Hasil simulasi bersifat estimasi dan untuk keperluan penelitian.
         </p>
       </div>

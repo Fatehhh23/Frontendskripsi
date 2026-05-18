@@ -11,15 +11,19 @@ import apiService, { EarthquakeParams } from '../services/api';
 const RealTimeView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [lastUpdated, setLastUpdated] = useState<string>('');
+  const [latency, setLatency] = useState<number | null>(null);
   const [liveData, setLiveData] = useState<any>(null);
   const [allQuakes, setAllQuakes] = useState<any[]>([]);
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const fetchLiveData = async () => {
     setLoading(true);
+    const startTime = performance.now();
     try {
       // Panggil API real-time (simulasi)
       const response = await apiService.getRealTimeEarthquakes();
+      const endTime = performance.now();
+      setLatency(Math.round(endTime - startTime));
       const now = new Date();
       setLastUpdated(now.toLocaleTimeString('id-ID'));
 
@@ -96,19 +100,28 @@ const RealTimeView: React.FC = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
             </span>
-            <Activity className="h-6 w-6 text-blue-600" />
+            <img src="/assets/monitoring_icon.png" alt="Ikon Monitoring Status" loading="lazy" className="h-8 w-8 object-contain" />
           </div>
+
           <div>
             <h2 className="font-bold text-slate-800">Status Monitoring: AKTIF</h2>
             <p className="text-xs text-slate-500">Terhubung ke Stream API BMKG (Simulasi)</p>
           </div>
         </div>
-        <div className="flex items-center text-sm text-slate-500 bg-slate-50 px-4 py-2 rounded-lg">
-          <Clock className="h-4 w-4 mr-2" />
-          Update Terakhir: {loading ? 'Mengambil data...' : lastUpdated}
-          <button onClick={fetchLiveData} className="ml-4 p-1 hover:bg-slate-200 rounded-full transition-colors">
-            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-blue-600' : 'text-slate-400'}`} />
-          </button>
+        <div className="flex flex-col md:flex-row items-center gap-2">
+          {latency !== null && (
+            <div className="flex items-center text-xs font-mono bg-blue-50 text-blue-600 px-3 py-1.5 rounded-full border border-blue-100">
+              <Activity className="h-3 w-3 mr-1" />
+              Latensi: {latency}ms
+            </div>
+          )}
+          <div className="flex items-center text-sm text-slate-500 bg-slate-50 px-4 py-2 rounded-lg">
+            <Clock className="h-4 w-4 mr-2" />
+            Update Terakhir: {loading ? 'Mengambil data...' : lastUpdated}
+            <button onClick={fetchLiveData} aria-label="Refresh Data" className="ml-4 p-1 hover:bg-slate-200 rounded-full transition-colors">
+              <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin text-blue-600' : 'text-slate-400'}`} />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -124,13 +137,13 @@ const RealTimeView: React.FC = () => {
               </h3>
               {allQuakes.length > 1 && (
                 <div className="flex items-center space-x-2 bg-slate-100 rounded-lg p-1">
-                  <button onClick={handlePrev} className="p-1 hover:bg-white rounded shadow-sm text-slate-600 transition-all" title="Sebelumnya">
+                  <button onClick={handlePrev} className="p-1 hover:bg-white rounded shadow-sm text-slate-600 transition-all" aria-label="Gempa Sebelumnya">
                     <ChevronLeft className="w-4 h-4" />
                   </button>
                   <span className="text-xs font-mono font-medium text-slate-500 w-12 text-center">
                     {selectedIndex + 1} / {allQuakes.length}
                   </span>
-                  <button onClick={handleNext} className="p-1 hover:bg-white rounded shadow-sm text-slate-600 transition-all" title="Selanjutnya">
+                  <button onClick={handleNext} className="p-1 hover:bg-white rounded shadow-sm text-slate-600 transition-all" aria-label="Gempa Selanjutnya">
                     <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -222,6 +235,7 @@ const RealTimeView: React.FC = () => {
 const SimulationView: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [predictionData, setPredictionData] = useState<any>(null);
+  const [latency, setLatency] = useState<number | null>(null);
   const [showPanel, setShowPanel] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number, lon: number } | null>(null);
@@ -230,13 +244,25 @@ const SimulationView: React.FC = () => {
     setSelectedLocation({ lat, lon });
   };
 
+  const handleRestart = () => {
+    setPredictionData(null);
+    setShowPanel(false);
+    setError(null);
+    setSelectedLocation(null);
+    // Scroll back to top if needed
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleSimulation = async (params: EarthquakeParams) => {
     setLoading(true);
     setError(null);
     setShowPanel(false);
 
+    const startTime = performance.now();
     try {
       const response = await apiService.runSimulation(params);
+      const endTime = performance.now();
+      setLatency(Math.round(endTime - startTime));
 
       if (response.status === 'success') {
         setPredictionData(response.data);
@@ -256,6 +282,12 @@ const SimulationView: React.FC = () => {
           estimatedCasualties: params.magnitude > 7 ? Math.floor(Math.random() * 1000) : 0,
         },
         epicenter: {
+          latitude: params.latitude,
+          longitude: params.longitude,
+        },
+        earthquake: {
+          magnitude: params.magnitude,
+          depth: params.depth,
           latitude: params.latitude,
           longitude: params.longitude,
         },
@@ -305,11 +337,13 @@ const SimulationView: React.FC = () => {
             maxWaveHeight: predictionData.prediction.maxWaveHeight,
             affectedArea: predictionData.prediction.affectedArea,
             tsunamiCategory: predictionData.prediction.tsunamiCategory,
-            estimatedCasualties: predictionData.prediction.estimatedCasualties,
+            magnitude: predictionData.earthquake?.magnitude,
+            depth: predictionData.earthquake?.depth,
             impactZones: predictionData.impactZones,
           }}
           isVisible={showPanel}
           onClose={() => setShowPanel(false)}
+          onRestart={handleRestart}
         />
       )}
 
@@ -329,7 +363,7 @@ const SimulationView: React.FC = () => {
               <div className="bg-white rounded-lg p-8 text-center">
                 <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-blue-600 mx-auto mb-4"></div>
                 <p className="text-lg font-semibold text-gray-800">Memproses Simulasi...</p>
-                <p className="text-sm text-gray-600 mt-2">Model AI (ONNX) dan Heuristik sedang memprediksi...</p>
+                <p className="text-sm text-gray-600 mt-2">Model AI (PyTorch) dan Heuristik sedang memprediksi...</p>
               </div>
             </div>
           )}
@@ -340,7 +374,16 @@ const SimulationView: React.FC = () => {
       {predictionData && (
         <div className="space-y-6 animate-fade-in">
           <div className="bg-white rounded-lg shadow-lg p-6">
-            <h2 className="text-2xl font-bold text-gray-800 mb-6">Analisis Data Tsunami</h2>
+            <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
+              <h2 className="text-2xl font-bold text-gray-800">Analisis Data Tsunami</h2>
+              <button
+                onClick={handleRestart}
+                className="flex items-center gap-2 px-6 py-2.5 bg-blue-50 text-blue-600 hover:bg-blue-100 font-bold rounded-xl transition-all shadow-sm border border-blue-100"
+              >
+                <RefreshCw className="w-4 h-4" />
+                Mulai Simulasi Baru
+              </button>
+            </div>
             <ChartComponent
               data={predictionData.waveData}
               eta={predictionData.prediction.eta}
@@ -355,23 +398,32 @@ const SimulationView: React.FC = () => {
 
 // Main Dashboard Container
 const Dashboard: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'realtime' | 'simulation'>('realtime');
+  const [activeTab, setActiveTab] = useState<'realtime' | 'simulation'>(() => {
+    const saved = localStorage.getItem('dashboardActiveTab');
+    return (saved as 'realtime' | 'simulation') || 'realtime';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('dashboardActiveTab', activeTab);
+  }, [activeTab]);
+
 
   return (
     <div className="bg-slate-100 min-h-screen pb-12">
       <div className="bg-white border-b border-slate-200 px-6 py-4 shadow-sm sticky top-0 z-30">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <h1 className="text-2xl font-bold text-slate-800 flex items-center">
-            <Database className="mr-2 h-6 w-6 text-blue-600" />
+            <img src="/assets/dashboard_icon.png" alt="Ikon Dashboard Utama" loading="lazy" className="mr-3 h-8 w-8 object-contain" />
             Dashboard AVATAR
           </h1>
+
           <div className="flex p-1 bg-slate-100 rounded-xl">
             <button
               onClick={() => setActiveTab('realtime')}
               className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center ${activeTab === 'realtime' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                 }`}
             >
-              <Activity className="w-4 h-4 mr-2" />
+              <img src="/assets/realtime_tab_icon.png" alt="Real-Time" className="w-5 h-5 mr-2 object-contain" />
               Real-Time Monitor
             </button>
             <button
@@ -379,7 +431,7 @@ const Dashboard: React.FC = () => {
               className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 flex items-center ${activeTab === 'simulation' ? 'bg-white text-blue-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'
                 }`}
             >
-              <Play className="w-4 h-4 mr-2" />
+              <img src="/assets/simulation_tab_icon.png" alt="Simulasi" className="w-5 h-5 mr-2 object-contain" />
               Simulasi Manual
             </button>
           </div>

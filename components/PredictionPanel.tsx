@@ -1,13 +1,15 @@
 
 import React, { useState, useEffect } from 'react';
-import { AlertTriangle, Clock, Waves, MapPin, TrendingUp, Users, ChevronDown, ChevronUp, X } from 'lucide-react';
+import { AlertTriangle, Clock, Waves, MapPin, TrendingUp, Users, ChevronDown, ChevronUp, X, Activity, RefreshCw } from 'lucide-react';
 
 interface PredictionData {
   eta: number; // Estimated Time of Arrival (menit)
   maxWaveHeight: number; // Tinggi gelombang maksimum (meter)
   affectedArea: number; // Luas area terdampak (km²)
-  estimatedCasualties?: number; // Estimasi korban
+
   tsunamiCategory: 'Low' | 'Medium' | 'High' | 'Extreme';
+  magnitude?: number;
+  depth?: number;
   impactZones: {
     name: string;
     distance: number; // Jarak dari epicenter (km)
@@ -20,9 +22,10 @@ interface PredictionPanelProps {
   data: PredictionData | null;
   isVisible: boolean;
   onClose?: () => void;
+  onRestart?: () => void;
 }
 
-const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onClose }) => {
+const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onClose, onRestart }) => {
   const [countdown, setCountdown] = useState<number | null>(null);
   const [showZones, setShowZones] = useState(false);
 
@@ -113,36 +116,28 @@ const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onCl
         {/* Middle: Key Metrics */}
         <div className="lg:w-2/4 p-4 grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="bg-blue-50 p-3 rounded-xl border border-blue-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-            <Clock className="w-5 h-5 text-blue-600 mb-1" />
+            <img src="/assets/time_coverage - Copy.png" alt="ETA" className="w-8 h-8 object-contain mb-1" />
             <span className="text-[11px] text-blue-800 font-semibold mb-1 uppercase tracking-wide">ETA Gelombang</span>
             <span className="text-xl font-bold text-blue-900">{data.eta} <span className="text-xs font-medium">min</span></span>
           </div>
 
           <div className="bg-rose-50 p-3 rounded-xl border border-rose-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-            <Waves className="w-5 h-5 text-rose-600 mb-1" />
+            <img src="/assets/min_height - Copy.png" alt="Tinggi Max" className="w-8 h-8 object-contain mb-1" />
             <span className="text-[11px] text-rose-800 font-semibold mb-1 uppercase tracking-wide">Tinggi Max</span>
             <span className="text-xl font-bold text-rose-900">{data.maxWaveHeight.toFixed(1)} <span className="text-xs font-medium">m</span></span>
           </div>
 
           <div className="bg-amber-50 p-3 rounded-xl border border-amber-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-            <MapPin className="w-5 h-5 text-amber-600 mb-1" />
+            <img src="/assets/province.png" alt="Area Terdampak" className="w-8 h-8 object-contain mb-1" />
             <span className="text-[11px] text-amber-800 font-semibold mb-1 uppercase tracking-wide">Area Terdampak</span>
             <span className="text-xl font-bold text-amber-900">{data.affectedArea.toFixed(1)} <span className="text-xs font-medium">km²</span></span>
           </div>
 
-          {data.estimatedCasualties !== undefined ? (
-            <div className="bg-purple-50 p-3 rounded-xl border border-purple-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
-              <Users className="w-5 h-5 text-purple-600 mb-1" />
-              <span className="text-[11px] text-purple-800 font-semibold mb-1 uppercase tracking-wide">Est. Korban</span>
-              <span className="text-xl font-bold text-purple-900">{data.estimatedCasualties.toLocaleString()}</span>
-            </div>
-          ) : (
-            <div className="bg-gray-50 p-3 rounded-xl border border-gray-200 flex flex-col items-center justify-center text-center">
-              <Users className="w-5 h-5 text-gray-400 mb-1" />
-              <span className="text-[11px] text-gray-500 font-semibold mb-1 uppercase tracking-wide">Est. Korban</span>
-              <span className="text-xl font-bold text-gray-600">-</span>
-            </div>
-          )}
+          <div className="bg-purple-50 p-3 rounded-xl border border-purple-100 flex flex-col items-center justify-center text-center transition-all hover:shadow-md hover:-translate-y-0.5">
+            <img src="/assets/live-streaming.png" alt="Magnitudo" className="w-8 h-8 object-contain mb-1" />
+            <span className="text-[11px] text-purple-800 font-semibold mb-1 uppercase tracking-wide">Magnitudo</span>
+            <span className="text-xl font-bold text-purple-900">{data.magnitude || '-'} <span className="text-xs font-medium">Mw</span></span>
+          </div>
         </div>
 
         {/* Right: Actions */}
@@ -167,6 +162,16 @@ const PredictionPanel: React.FC<PredictionPanelProps> = ({ data, isVisible, onCl
             {showZones ? 'Tutup Detail Zona' : `Lihat ${data.impactZones.length} Zona Terdampak`}
             {showZones ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
+
+          {onRestart && (
+            <button
+              onClick={onRestart}
+              className="w-full text-xs font-bold text-blue-600 hover:bg-blue-50 bg-white border border-blue-200 py-2 rounded-lg flex items-center justify-center gap-2 transition-colors shadow-sm"
+            >
+              <RefreshCw className="w-3 h-3" />
+              Simulasi Baru
+            </button>
+          )}
         </div>
       </div>
 

@@ -15,6 +15,8 @@ const SimulationPage: React.FC = () => {
   const [showPanel, setShowPanel] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [selectedLocation, setSelectedLocation] = useState<{ lat: number, lon: number } | null>(null);
+  const [simulationMode, setSimulationMode] = useState<'AI' | 'HEURISTIC'>('AI');
+
 
   const handleMapClick = (lat: number, lon: number) => {
     setSelectedLocation({ lat, lon });
@@ -117,8 +119,14 @@ const SimulationPage: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Form Section */}
           <div className="lg:col-span-1">
-            <SimulationForm onSubmit={handleSimulation} isLoading={isLoading} selectedLocation={selectedLocation} />
+            <SimulationForm 
+              onSubmit={handleSimulation} 
+              onModeChange={setSimulationMode}
+              isLoading={isLoading} 
+              selectedLocation={selectedLocation} 
+            />
           </div>
+
 
           {/* Map & Prediction Section */}
           <div className="lg:col-span-2 flex flex-col gap-4 relative">
@@ -131,7 +139,8 @@ const SimulationPage: React.FC = () => {
                   maxWaveHeight: predictionData.prediction.maxWaveHeight,
                   affectedArea: predictionData.prediction.affectedArea,
                   tsunamiCategory: predictionData.prediction.tsunamiCategory,
-                  estimatedCasualties: predictionData.prediction.estimatedCasualties,
+                  magnitude: predictionData.earthquake?.magnitude,
+                  depth: predictionData.earthquake?.depth,
                   impactZones: predictionData.impactZones,
                 }}
                 isVisible={showPanel}
@@ -141,13 +150,15 @@ const SimulationPage: React.FC = () => {
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden">
               <div className="h-[600px] relative">
-                <SimulationMap
-                  tsunamiData={predictionData ? {
-                    epicenter: predictionData.epicenter,
-                    inundationZones: predictionData.inundationZones,
-                  } : undefined}
-                  onMapClick={handleMapClick}
-                />
+                  <SimulationMap
+                    tsunamiData={predictionData ? {
+                      epicenter: predictionData.epicenter,
+                      inundationZones: predictionData.inundationZones,
+                    } : undefined}
+                    onMapClick={handleMapClick}
+                    mode={simulationMode}
+                  />
+
 
                 {/* Loading Overlay */}
                 {isLoading && (
@@ -212,7 +223,7 @@ const SimulationPage: React.FC = () => {
         {/* Info Footer */}
         <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 text-center">
           <p className="text-sm text-gray-600">
-            <strong>Disclaimer:</strong> Hasil simulasi ini menggunakan model AI (SSL-ViT-CNN) dan bersifat estimasi.
+            <strong>Disclaimer:</strong> Hasil simulasi ini menggunakan model AI (PyTorch) dan bersifat estimasi.
             Untuk keputusan operasional, selalu merujuk pada data resmi dari BMKG dan BNPB.
           </p>
         </div>

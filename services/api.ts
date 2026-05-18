@@ -18,9 +18,14 @@ export interface TsunamiPredictionResponse {
       maxWaveHeight: number; // meter
       affectedArea: number; // km²
       tsunamiCategory: 'Low' | 'Medium' | 'High' | 'Extreme';
-      estimatedCasualties?: number;
     };
     epicenter: {
+      latitude: number;
+      longitude: number;
+    };
+    earthquake: {
+      magnitude: number;
+      depth: number;
       latitude: number;
       longitude: number;
     };
@@ -86,7 +91,7 @@ class TsunamiAPIService {
 
     this.api = axios.create({
       baseURL: this.baseURL,
-      timeout: 30000, // 30 detik timeout
+      timeout: 120000, // 120 detik timeout (2 menit) agar simulasi fisik tidak terputus
       headers: {
         'Content-Type': 'application/json',
         'ngrok-skip-browser-warning': 'true',
