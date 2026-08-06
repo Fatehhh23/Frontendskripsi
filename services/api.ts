@@ -108,10 +108,10 @@ class TsunamiAPIService {
         }
 
         // Always include Anonymous Session ID for tracking
-        let sessionId = localStorage.getItem('avatar_session_id');
+        let sessionId = localStorage.getItem('tirta_session_id');
         if (!sessionId) {
           sessionId = 'user_' + Math.random().toString(36).substring(2, 15);
-          localStorage.setItem('avatar_session_id', sessionId);
+          localStorage.setItem('tirta_session_id', sessionId);
         }
         config.headers['X-Session-ID'] = sessionId;
 

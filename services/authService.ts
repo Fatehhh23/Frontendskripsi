@@ -204,7 +204,7 @@ class AuthService {
      */
     private clearToken(): void {
         localStorage.removeItem('auth_token');
-        localStorage.removeItem('avatar_user'); // Legacy cleanup
+        localStorage.removeItem('tirta_user'); // Legacy cleanup
     }
 }
 

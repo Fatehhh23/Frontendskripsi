@@ -8,8 +8,8 @@ const Navbar: React.FC = () => {
   const location = useLocation();
   const { isAuthenticated, logout, user } = useAuth();
 
-  // Pastikan file logo ada di folder: public/assets/logo-avatar.png
-  const LOGO_PATH = '/assets/logo-avatar.png';
+  // Pastikan file logo ada di folder: public/assets/logo-tirta.png
+  const LOGO_PATH = '/assets/logo-tirta.png';
 
   const navLinks = [
     { name: 'Beranda', path: '/' },
@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
               {/* Gambar Logo */}
               <img
                 src={LOGO_PATH}
-                alt="AVATAR Logo"
+                alt="TIRTA Logo"
                 className="relative w-full h-full object-contain drop-shadow-lg z-10"
                 onError={(e) => {
                   // Fallback jika gambar tidak ditemukan
@@ -51,7 +51,7 @@ const Navbar: React.FC = () => {
 
             {/* Teks Logo */}
             <span className="text-xl font-bold text-slate-800 tracking-tight group-hover:text-blue-600 transition-colors">
-              AVATAR
+              TIRTA
             </span>
           </Link>
 

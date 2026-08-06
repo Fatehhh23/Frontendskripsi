@@ -1,11 +1,11 @@
-# 🌐 AVATAR Frontend - Interactive Tsunami WebGIS
+# 🌐 TIRTA Frontend - Interactive Tsunami WebGIS
 
 [![React](https://img.shields.io/badge/UI-React%2019-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Build-Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![ArcGIS](https://img.shields.io/badge/GIS-ArcGIS%20SDK-0079c1?style=flat-square&logo=arcgis&logoColor=white)](https://developers.arcgis.com/javascript/latest/)
 [![Tailwind](https://img.shields.io/badge/Style-Tailwind%20CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 
-Antarmuka pengguna modern untuk **AVATAR Tsunami Prediction System**. Aplikasi ini menyajikan visualisasi 3D yang imersif dan kontrol simulasi yang intuitif untuk analisis risiko tsunami di wilayah Selat Sunda.
+Antarmuka pengguna modern untuk **TIRTA Tsunami Prediction System**. Aplikasi ini menyajikan visualisasi 3D yang imersif dan kontrol simulasi yang intuitif untuk analisis risiko tsunami di wilayah Selat Sunda.
 
 ---
 

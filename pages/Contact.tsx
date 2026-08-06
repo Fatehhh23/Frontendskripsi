@@ -41,9 +41,9 @@ const Contact: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div className="text-center mb-16">
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Kontak & Informasi AVATAR</h1>
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Kontak & Informasi TIRTA</h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Halaman ini disediakan untuk memudahkan komunikasi terkait pengembangan, penggunaan, dan saran perbaikan platform AVATAR.
+            Halaman ini disediakan untuk memudahkan komunikasi terkait pengembangan, penggunaan, dan saran perbaikan platform TIRTA.
           </p>
         </div>
 
@@ -59,8 +59,8 @@ const Contact: React.FC = () => {
                 {/* Force Logo Fill Container */}
                 <div className="mb-6 bg-white rounded-full shadow-lg overflow-hidden flex items-center justify-center" style={{ width: '160px', height: '160px' }}>
                   <img
-                    src="/assets/logo-avatar.png"
-                    alt="AVATAR Logo"
+                    src="/assets/logo-tirta.png"
+                    alt="TIRTA Logo"
                     style={{
                       width: '180%',
                       height: '180%',
@@ -74,7 +74,7 @@ const Contact: React.FC = () => {
 
                 <h2 className="text-2xl font-bold mb-4">Identitas Visual</h2>
                 <p className="text-slate-300 italic leading-relaxed">
-                  "Logo AVATAR menjadi identitas visual sistem, menggambarkan sinergi antara data gempa, model prediksi, dan peta risiko tsunami."
+                  "Logo TIRTA menjadi identitas visual sistem, menggambarkan sinergi antara data gempa, model prediksi, dan peta risiko tsunami."
                 </p>
               </div>
               <div className="absolute bottom-0 right-0 -mb-10 -mr-10 w-40 h-40 bg-blue-600 rounded-full blur-3xl opacity-20"></div>
@@ -91,7 +91,7 @@ const Contact: React.FC = () => {
               <div className="space-y-4 text-sm text-slate-600">
                 <div className="pb-3 border-b border-slate-100">
                   <span className="block font-semibold text-slate-900 mb-1">Nama Aplikasi</span>
-                  AVATAR – Analisis Visual Akurat Tsunami & Analisis Risiko
+                  TIRTA – Tsunami Inundation Real-Time Assessment
                 </div>
                 <div className="pb-3 border-b border-slate-100">
                   <span className="block font-semibold text-slate-900 mb-1">Institusi</span>
@@ -238,7 +238,7 @@ const Contact: React.FC = () => {
                 </button>
 
                 <p className="text-xs text-slate-400 text-center mt-4">
-                  Dengan mengirim pesan ini, Anda menyetujui bahwa informasi yang Anda isi akan digunakan untuk keperluan komunikasi terkait platform AVATAR.
+                  Dengan mengirim pesan ini, Anda menyetujui bahwa informasi yang Anda isi akan digunakan untuk keperluan komunikasi terkait platform TIRTA.
                 </p>
               </form>
             </div>

@@ -23,14 +23,14 @@ const Home: React.FC = () => {
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-6 leading-[1.1]">
-                AVATAR
+                TIRTA
               </h1>
               <h2 className="text-xl md:text-2xl lg:text-3xl font-medium text-slate-700 mb-6 leading-snug">
-                Analisis Visual Akurat Tsunami & Analisis Risiko
+                Tsunami Inundation Real-Time Assessment
               </h2>
 
               <p className="text-lg text-slate-500 mb-8 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                AVATAR adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, algoritma kecerdasan buatan (AI) berbasis PyTorch dan metode Heuristik, serta data gempa Real-Time dari lembaga resmi, AVATAR membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
+                TIRTA adalah platform berbasis web yang dirancang untuk menyajikan simulasi dan analisis risiko tsunami secara visual, interaktif, dan mudah dipahami. Melalui integrasi WebGIS, algoritma kecerdasan buatan (AI) berbasis PyTorch dan metode Heuristik, serta data gempa Real-Time dari lembaga resmi, TIRTA membantu pengguna memantau potensi bahaya tsunami dan memahami zona risiko secara lebih intuitif.
               </p>
 
 
@@ -57,22 +57,22 @@ const Home: React.FC = () => {
               <div className="relative flex items-center justify-center">
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-200 to-cyan-200 rounded-full blur-[60px] opacity-30"></div>
 
-                {/* Logo AVATAR Baru */}
+                {/* Logo TIRTA Baru */}
                 <div className="relative w-full max-w-md flex flex-col items-center text-center">
 
                   {/* Logo Image */}
                   <div className="mb-0 relative flex items-center justify-center w-full max-w-[300px] aspect-square md:max-w-[400px] lg:max-w-[500px]">
                     <div className="absolute inset-0 bg-blue-100 rounded-full blur-xl opacity-50 animate-pulse"></div>
                     <img
-                      src="/assets/logo-avatar.png"
-                      alt="AVATAR Logo"
+                      src="/assets/logo-tirta.png"
+                      alt="TIRTA Logo"
                       className="relative w-full h-full object-contain drop-shadow-2xl"
                     />
                   </div>
 
                   {/* Text positioned at button level */}
                   <div className="w-full relative z-10 -mt-10 md:-mt-16 lg:-mt-20">
-                    <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 drop-shadow-md">AVATAR</h3>
+                    <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-slate-900 drop-shadow-md">TIRTA</h3>
                     <p className="text-slate-700 text-sm md:text-base mt-2 font-medium drop-shadow-sm">Mitigasi Bencana Berbasis AI</p>
                   </div>
                 </div>
@@ -147,15 +147,15 @@ const Home: React.FC = () => {
 
           <div className="inline-block">
             <img
-              src="/assets/logo-avatar.png"
-              alt="Logo AVATAR Besar"
+              src="/assets/logo-tirta.png"
+              alt="Logo TIRTA Besar"
               loading="lazy"
               className="w-64 h-64 object-contain"
             />
           </div>
 
           <h2 className="text-2xl font-serif italic text-slate-800 mb-6 mt-6">
-            "Logo AVATAR merepresentasikan gelombang tsunami, globe untuk pemetaan global, dan grafik analisis data yang berpadu dalam satu platform mitigasi bencana."
+            "Logo TIRTA merepresentasikan gelombang tsunami, globe untuk pemetaan global, dan grafik analisis data yang berpadu dalam satu platform mitigasi bencana."
           </h2>
 
           <div className="w-16 h-1 bg-blue-600 mx-auto rounded-full opacity-50"></div>

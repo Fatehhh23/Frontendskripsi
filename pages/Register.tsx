@@ -59,8 +59,8 @@ const Register: React.FC = () => {
           <div className="text-center sm:text-left">
             {/* Mobile Logo */}
             <img
-              src="/assets/logo-avatar.png"
-              alt="AVATAR Logo"
+              src="/assets/logo-tirta.png"
+              alt="TIRTA Logo"
               className="w-24 h-24 mx-auto sm:mx-0 mb-6 lg:hidden object-contain"
             />
             <h2 className="text-4xl font-bold text-gray-900">Create Your Account</h2>
@@ -228,11 +228,11 @@ const Register: React.FC = () => {
       <div className="hidden lg:flex lg:flex-1 bg-white items-center justify-center px-12">
         <div className="max-w-lg text-center">
           <img
-            src="/assets/logo-avatar.png"
-            alt="AVATAR Logo"
+            src="/assets/logo-tirta.png"
+            alt="TIRTA Logo"
             className="w-full max-w-md mx-auto mb-6 object-contain"
           />
-          <h1 className="text-5xl font-bold text-gray-900 mb-3">AVATAR</h1>
+          <h1 className="text-5xl font-bold text-gray-900 mb-3">TIRTA</h1>
           <p className="text-xl text-gray-700 font-medium">Mitigasi Bencana Berbasis AI</p>
         </div>
       </div>

@@ -414,7 +414,7 @@ const Dashboard: React.FC = () => {
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <h1 className="text-2xl font-bold text-slate-800 flex items-center">
             <img src="/assets/dashboard_icon.png" alt="Ikon Dashboard Utama" loading="lazy" className="mr-3 h-8 w-8 object-contain" />
-            Dashboard AVATAR
+            Dashboard TIRTA
           </h1>
 
           <div className="flex p-1 bg-slate-100 rounded-xl">

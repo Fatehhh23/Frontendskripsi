@@ -8,15 +8,15 @@ const About: React.FC = () => {
         
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-20">
-          <h1 className="text-4xl font-bold text-slate-900 tracking-tight mb-6">Tentang AVATAR</h1>
+          <h1 className="text-4xl font-bold text-slate-900 tracking-tight mb-6">Tentang TIRTA</h1>
           <p className="text-lg text-slate-600 leading-relaxed">
-            AVATAR (Analisis Visual Akurat Tsunami & Analisis Risiko) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, pemodelan prediksi tsunami berbasis kecerdasan buatan (AI) model PyTorch dan metode Heuristik, serta pengambilan data gempa dari API eksternal secara terotomasi untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
+            TIRTA (Tsunami Inundation Real-Time Assessment) adalah prototipe sistem informasi kebencanaan berbasis WebGIS yang fokus pada wilayah Selat Sunda. Sistem ini menggabungkan peta interaktif, pemodelan prediksi tsunami berbasis kecerdasan buatan (AI) model PyTorch dan metode Heuristik, serta pengambilan data gempa dari API eksternal secara terotomasi untuk menyajikan informasi risiko tsunami secara cepat dan komprehensif.
           </p>
         </div>
 
         {/* Features Grid */}
         <div className="mb-24">
-          <h2 className="text-2xl font-bold text-slate-900 mb-10 text-center">Fitur Utama AVATAR</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-10 text-center">Fitur Utama TIRTA</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             
             <FeatureCard 
@@ -39,7 +39,7 @@ const About: React.FC = () => {
               icon={<img src="/assets/webgis_map.png" alt="Ikon WebGIS Map" loading="lazy" className="w-full h-full object-contain" />}
               color="bg-white"
               title="WebGIS Peta Risiko Interaktif"
-              description="AVATAR menampilkan zona risiko tsunami dalam bentuk poligon berwarna, marker episenter, dan informasi detail melalui pop-up, sehingga pengguna dapat membaca tingkat bahaya di lokasi tertentu dengan cepat."
+              description="TIRTA menampilkan zona risiko tsunami dalam bentuk poligon berwarna, marker episenter, dan informasi detail melalui pop-up, sehingga pengguna dapat membaca tingkat bahaya di lokasi tertentu dengan cepat."
             />
 
 
@@ -64,11 +64,11 @@ const About: React.FC = () => {
         {/* Benefits Section */}
         <div className="bg-slate-50 border border-slate-100 rounded-3xl p-8 md:p-12 lg:p-16 relative overflow-hidden">
           <div className="relative z-10">
-            <h2 className="text-3xl font-bold text-slate-900 mb-8">Manfaatkan Platform AVATAR</h2>
+            <h2 className="text-3xl font-bold text-slate-900 mb-8">Manfaatkan Platform TIRTA</h2>
             <div className="grid md:grid-cols-2 gap-12 items-start">
               <div>
                 <p className="text-slate-600 leading-relaxed mb-6 text-lg">
-                  Manfaatkan platform AVATAR untuk menjalankan simulasi akurat dan mempersiapkan mitigasi bencana. Dengan visualisasi peta yang intuitif dan data prediksi yang terstruktur, AVATAR dapat digunakan sebagai media edukasi bagi masyarakat, alat bantu analisis bagi mahasiswa dan peneliti, serta referensi awal bagi pemangku kepentingan dalam merencanakan strategi pengurangan risiko bencana tsunami.
+                  Manfaatkan platform TIRTA untuk menjalankan simulasi akurat dan mempersiapkan mitigasi bencana. Dengan visualisasi peta yang intuitif dan data prediksi yang terstruktur, TIRTA dapat digunakan sebagai media edukasi bagi masyarakat, alat bantu analisis bagi mahasiswa dan peneliti, serta referensi awal bagi pemangku kepentingan dalam merencanakan strategi pengurangan risiko bencana tsunami.
                 </p>
                 <button className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors">
                   Mulai Eksplorasi <ArrowRight className="ml-2 h-4 w-4" />

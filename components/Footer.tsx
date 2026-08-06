@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Footer: React.FC = () => {
-  const LOGO_PATH = '/assets/logo-avatar.png';
+  const LOGO_PATH = '/assets/logo-tirta.png';
 
   return (
     <footer className="bg-slate-900 text-white py-8 border-t border-slate-800">
@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
             <div className="w-10 h-10 relative flex items-center justify-center bg-white rounded-full shadow-lg overflow-hidden">
               <img 
                 src={LOGO_PATH} 
-                alt="AVATAR WebGIS Logo" 
+                alt="TIRTA WebGIS Logo" 
                 // PERBAIKAN:
                 // 1. w-[110%] h-[110%]: Memaksa ukuran gambar lebih besar dari containernya
                 // 2. object-cover: Memastikan gambar menutupi seluruh area
@@ -29,7 +29,7 @@ const Footer: React.FC = () => {
             </div>
             
             <span className="text-lg font-bold tracking-wide text-slate-100">
-              AVATAR WebGIS
+              TIRTA WebGIS
             </span>
           </div>
 
