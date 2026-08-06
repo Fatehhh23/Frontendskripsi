@@ -144,15 +144,18 @@ const SimulationMap: React.FC<SimulationMapProps> = ({ tsunamiData, onMapClick, 
                 const lat = event.mapPoint.latitude;
                 const lon = event.mapPoint.longitude;
 
-                // Cek apakah di dalam bounds jika mode AI
+                // Cek apakah di dalam bounds
                 const isInside = 
                     lat >= SUNDA_STRAIT_BOUNDS.minLat && lat <= SUNDA_STRAIT_BOUNDS.maxLat &&
                     lon >= SUNDA_STRAIT_BOUNDS.minLon && lon <= SUNDA_STRAIT_BOUNDS.maxLon;
 
+                // Tentukan validitas berdasarkan mode aktif
+                const isValid = modeRef.current === 'AI' ? isInside : !isInside;
+
                 if (clickMarkerLayerRef.current) {
                     clickMarkerLayerRef.current.removeAll();
                     
-                    const markerColor = isInside ? [255, 255, 0, 1] : [255, 0, 0, 1]; // Kuning jika ok, Merah jika di luar
+                    const markerColor = isValid ? [255, 255, 0, 1] : [255, 0, 0, 1]; // Kuning jika ok, Merah jika tidak valid
                     
                     const markerSymbol = new SimpleMarkerSymbol({
                         style: 'cross', color: markerColor, size: '18px',

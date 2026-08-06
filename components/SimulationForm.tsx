@@ -74,16 +74,17 @@ const SimulationForm: React.FC<SimulationFormProps> = ({ onSubmit, onModeChange,
       newErrors.longitude = 'Longitude harus antara -180 hingga 180';
     }
 
-    // Validasi Khusus Mode AI (Selat Sunda Only)
-    // Jika mode HEURISTIC, validasi ini dilewati (bebas lokasi)
-    if (formData.mode === 'AI') {
-      if (
-        lat < -7.0 || lat > -5.0 ||
-        lon < 104.5 || lon > 106.5
-      ) {
-        newErrors.latitude = 'Mode AI hanya akurat di Selat Sunda (-7.0 s/d -5.0)';
-        newErrors.longitude = 'Mode AI hanya akurat di Selat Sunda (104.5 s/d 106.5)';
-      }
+    // Validasi Wilayah AI vs Heuristik
+    const isInsideSundaStrait = 
+      lat >= -7.0 && lat <= -5.0 && 
+      lon >= 104.5 && lon <= 106.5;
+
+    if (formData.mode === 'AI' && !isInsideSundaStrait) {
+        newErrors.latitude = 'Mode AI khusus untuk di dalam area kotak biru Selat Sunda';
+        newErrors.longitude = 'Mode AI khusus untuk di dalam area kotak biru Selat Sunda';
+    } else if (formData.mode === 'HEURISTIC' && isInsideSundaStrait) {
+        newErrors.latitude = 'Mode Umum (Heuristik) hanya untuk lokasi di luar kotak biru';
+        newErrors.longitude = 'Gunakan Mode AI untuk lokasi di dalam kotak biru Selat Sunda';
     }
 
     setErrors(newErrors);
