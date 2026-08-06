@@ -214,28 +214,30 @@ const SimulationMap: React.FC<SimulationMapProps> = ({ tsunamiData, onMapClick, 
 
             const { fill, outline } = getInundationColor(zone.height);
 
-            graphicsLayerRef.current!.add(new Graphic({
-                geometry: new Polygon({ rings: validRings }),
-                symbol: new SimpleFillSymbol({
-                    color: fill,
-                    outline: { color: outline, width: 0.5 },
-                }),
-                attributes: { height: zone.height },
-                popupTemplate: {
-                    title: '🌊 Zona Genangan Tsunami',
-                    content: `
-                        <b>Kedalaman genangan:</b> ${zone.height.toFixed(2)} m<br/>
-                        <b>Status:</b> ${
-                            zone.height >= 14  ? '🔴 Bahaya Ekstrem'          :
-                            zone.height >= 10  ? '🔴 Bahaya Sangat Tinggi'    :
-                            zone.height >=  6  ? '🟠 Bahaya Tinggi'           :
-                            zone.height >=  3  ? '🟠 Bahaya Sedang'           :
-                            zone.height >= 0.5 ? '🟡 Bahaya Rendah'           :
-                                                 '🟢 Waspada'
-                        }
-                    `,
-                },
-            }));
+            validRings.forEach((ring) => {
+                graphicsLayerRef.current!.add(new Graphic({
+                    geometry: new Polygon({ rings: [ring] }),
+                    symbol: new SimpleFillSymbol({
+                        color: fill,
+                        outline: { color: outline, width: 0.5 },
+                    }),
+                    attributes: { height: zone.height },
+                    popupTemplate: {
+                        title: '🌊 Zona Genangan Tsunami',
+                        content: `
+                            <b>Kedalaman genangan:</b> ${zone.height.toFixed(2)} m<br/>
+                            <b>Status:</b> ${
+                                zone.height >= 14  ? '🔴 Bahaya Ekstrem'          :
+                                zone.height >= 10  ? '🔴 Bahaya Sangat Tinggi'    :
+                                zone.height >=  6  ? '🟠 Bahaya Tinggi'           :
+                                zone.height >=  3  ? '🟠 Bahaya Sedang'           :
+                                zone.height >= 0.5 ? '🟡 Bahaya Rendah'           :
+                                                     '🟢 Waspada'
+                            }
+                        `,
+                    },
+                }));
+            });
         });
 
         /* Zoom ke seluruh zona */
