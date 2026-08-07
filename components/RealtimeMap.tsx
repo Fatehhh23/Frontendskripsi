@@ -53,6 +53,14 @@ const RealtimeMap: React.FC<RealtimeMapProps> = ({ tsunamiData, onEarthquakeSele
                 components: [], // Hide default UI
                 padding: { bottom: 0 } // Ensure full height
             },
+            popup: {
+                dockEnabled: true,
+                dockOptions: {
+                    buttonEnabled: false,
+                    breakpoint: false,
+                    position: "top-right"
+                }
+            }
         });
 
         setView(sceneView);
@@ -61,14 +69,18 @@ const RealtimeMap: React.FC<RealtimeMapProps> = ({ tsunamiData, onEarthquakeSele
         const style = document.createElement("style");
         style.innerHTML = `
             .esri-popup__main-container {
-                background-color: rgba(255, 255, 255, 0.8) !important;
+                background-color: rgba(255, 255, 255, 0.95) !important;
                 backdrop-filter: blur(8px) !important;
                 -webkit-backdrop-filter: blur(8px) !important;
-                border: 1px solid rgba(255, 255, 255, 0.5) !important;
-                border-radius: 20px !important;
-                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+                border: 1px solid rgba(0, 0, 0, 0.1) !important;
+                border-radius: 16px !important;
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15) !important;
                 overflow: hidden !important;
                 color: #334155 !important;
+                width: 320px !important;
+                max-width: 90vw !important;
+                margin-top: 10px !important;
+                margin-right: 10px !important;
             }
             .esri-popup__header {
                 background: transparent !important;
@@ -81,13 +93,15 @@ const RealtimeMap: React.FC<RealtimeMapProps> = ({ tsunamiData, onEarthquakeSele
                 display: none !important;
             }
             .esri-popup__content {
-                padding: 0 16px 16px 16px !important;
+                padding: 0 12px 12px 12px !important;
             }
             .esri-popup__pointer-direction {
-                background-color: rgba(255, 255, 255, 0.8) !important;
+                display: none !important; /* Sembunyikan panah agar lebih rapi saat di-dock */
             }
-            .esri-view-width-xlarge .esri-popup__main-container {
-                width: 380px !important;
+            @media (min-width: 768px) {
+                .esri-popup__main-container {
+                    width: 360px !important;
+                }
             }
         `;
         document.head.appendChild(style);
